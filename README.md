@@ -45,16 +45,25 @@ Trabajo final del curso SI642 Finanzas e Ingeniería Económica (UPC, 2026-20), 
 - `.venv`: se instala en cada computadora;
 - los respaldos y las imágenes subidas: se regeneran.
 
-**Con GitHub (más simple):** cada integrante descarga el proyecto desde <https://github.com/Lainuwu69/FiaFacil>, con **Code → Download ZIP** o con:
+**Con GitHub (más simple):** cada integrante descarga el proyecto desde <https://github.com/Lainuwu69/FiaFacil>, con **Code → Download ZIP** (la carpeta se llamará `FiaFacil-main`) o, si tiene Git instalado, con:
 ```powershell
 git clone https://github.com/Lainuwu69/FiaFacil.git
 ```
 
-**Quien lo recibe:** descomprime el zip (por ejemplo, en el Escritorio) y sigue la **instalación paso a paso** de abajo dentro de la carpeta `FiaFacil`. Usa **su propia contraseña de PostgreSQL** en su `.env`. Toma unos 20 minutos. Después puede practicar con [docs/TUTORIAL_JUEGOS_AB.md](docs/TUTORIAL_JUEGOS_AB.md).
+**Quien lo recibe:** descomprime el zip (por ejemplo, en el Escritorio) y sigue la **instalación paso a paso** de abajo dentro de la carpeta `FiaFacil` (o `FiaFacil-main`). Abre PowerShell en esa carpeta (clic derecho → «Abrir en Terminal») antes de ejecutar los comandos. Usa **su propia contraseña de PostgreSQL** en su `.env`. Toma unos 20 minutos. Después puede practicar con [docs/TUTORIAL_JUEGOS_AB.md](docs/TUTORIAL_JUEGOS_AB.md).
 
 Cada computadora tiene **su propia base de datos**: lo que uno registra no aparece en la de los demás.
 
 ## Instalación paso a paso (Windows, PowerShell)
+
+**Antes de empezar: instalar Python** (3.11 o superior; probado con 3.13) y, si se usará `git clone`, **Git**. Cierra y vuelve a abrir PowerShell después de instalarlos:
+```powershell
+winget install -e --id Python.Python.3.13
+```
+```powershell
+winget install -e --id Git.Git
+```
+Para comprobar la versión de Python: `py --version`.
 
 1. **Instalar PostgreSQL 16** y anotar la contraseña del usuario `postgres`:
    ```powershell
@@ -67,6 +76,7 @@ Cada computadora tiene **su propia base de datos**: lo que uno registra no apare
    py -3.13 -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
+   Si tienes otra versión de Python (3.11 o superior), cambia `-3.13` por la tuya; por ejemplo, `py -3.12 -m venv .venv`.
 
 3. **Configurar el archivo `.env`:**
    ```powershell
