@@ -270,6 +270,29 @@ class CondicionServicioTests(BaseServicio):
         self.assertNotEqual(k2.interes, Decimal("0.38"))
         self.assertTrue(Auditoria.objects.filter(evento="CONDICION").exists())
 
+    def test_alta_y_venta_en_el_mismo_minuto(self):
+        """Error hallado en la prueba manual: cliente creado a las 19:43:27 y venta a las 19:43:00 se rechazaba
+        («no tenía condiciones vigentes»). La primera versión sin fecha rige desde el inicio del minuto."""
+        alta = lima(2026, 11, 28, 19, 43, 27)
+        cuenta = crear_cuenta(self.tienda, documento="55556666")
+        v1 = s.guardar_condicion(cuenta, self.usuario, datos_condicion(), ahora=alta)
+        self.assertEqual(v1.vigente_desde, lima(2026, 11, 28, 19, 43))
+        venta = s.calcular_compra(cuenta, [{"articulo_id": self.articulo.pk, "cantidad": "10"}], M, None,
+                                  lima(2026, 11, 28, 19, 43), ahora=lima(2026, 11, 28, 19, 43, 40))
+        self.assertTrue(venta.valida, venta.errores)
+        # Un minuto antes sigue sin condiciones: la regla de no vender sin condiciones pactadas se mantiene.
+        antes = s.calcular_compra(cuenta, [{"articulo_id": self.articulo.pk, "cantidad": "10"}], M, None,
+                                  lima(2026, 11, 28, 19, 42, 59), ahora=lima(2026, 11, 28, 19, 43, 40))
+        self.assertIn("no tenía condiciones de crédito vigentes", " ".join(antes.errores))
+
+    def test_version_nueva_sin_fecha_rige_desde_el_instante_exacto(self):
+        """Solo la primera versión se lleva al inicio del minuto; un cambio rige desde el instante en que se hace."""
+        cuenta = crear_cuenta(self.tienda, documento="77778888")
+        s.guardar_condicion(cuenta, self.usuario, datos_condicion(), ahora=lima(2026, 11, 28, 19, 40))
+        v2 = s.guardar_condicion(cuenta, self.usuario, datos_condicion(tasa_valor=Decimal("0.30")),
+                                 ahora=lima(2026, 11, 28, 19, 43, 27))
+        self.assertEqual(v2.vigente_desde, lima(2026, 11, 28, 19, 43, 27))
+
     def test_nueva_version_no_puede_regir_antes_de_la_ultima_compra(self):
         self.vender(self.c001, 120, lima(2026, 9, 5, 10))
         with self.assertRaisesMessage(s.ErrorNegocio, "antes de la última compra"):

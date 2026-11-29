@@ -277,16 +277,16 @@ Frameworks y librerías: Django 5.2.19, psycopg 3.3.9, Pillow 13.0.0, python-dot
 
 ### Pruebas automáticas
 
-`python manage.py test` ejecuta **176 pruebas**, todas en verde. Las pruebas usan una base PostgreSQL temporal que se crea y se borra sola.
+`python manage.py test` ejecuta **179 pruebas**, todas en verde. Las pruebas usan una base PostgreSQL temporal que se crea y se borra sola.
 
 | Archivo | Pruebas | Qué cubre |
 |---|---|---|
 | `creditos/test_finanzas.py` | 33 | Modelo matemático: juegos A y B, frontera, redondeo HALF_UP, conversión de tasas, convenciones, TCEA y alternativas |
-| `creditos/test_servicios.py` | 30 | Juegos A y B grabados en la base; límite exacto; plazo; fecha futura; cambio de tasa; tope del BCRP; idempotencia; tienda ajena (404); ciclo cerrado; orden de cuotas; flujo |
+| `creditos/test_servicios.py` | 32 | Juegos A y B grabados en la base; límite exacto; plazo; fecha futura; cambio de tasa; alta del cliente y venta en el mismo minuto; tope del BCRP; idempotencia; tienda ajena (404); ciclo cerrado; orden de cuotas; flujo |
 | `cuentas/tests.py` | 20 | Registro, login, bloqueo por intentos, logout, cambio de contraseña, roles, flujo de la demo (registro → login → activación → panel) |
 | `creditos/test_anulacion.py` | 13 | Anulación de ventas y pagos: libera crédito, no borra, exige motivo, orden inverso, se puede volver a cobrar, estado congelado marcado, indicadores, tienda ajena y permisos |
 | `creditos/tests.py` | 16 | Restricciones de la base en compras, obligaciones, pagos y estados; inmutabilidad; existencia de las 15 tablas y tipos NUMERIC |
-| `creditos/test_vistas.py` | 16 | Pantallas por HTTP: catálogo con imagen, clientes, API de simulación y de pago, juego A completo, panel, auditoría, ayuda en todos los campos |
+| `creditos/test_vistas.py` | 17 | Pantallas por HTTP: catálogo con imagen, clientes (también alta y venta inmediata), API de simulación y de pago, juego A completo, panel, auditoría, ayuda en todos los campos |
 | `clientes/tests.py` | 13 | Cuentas, monedas y calendario RN04; versionado de condiciones |
 | `core/tests.py` | 13 | Configuración (PostgreSQL, hora de Lima, formatos peruanos), login por correo y centro de ayuda |
 | `tiendas/tests.py` | 11 | Tiendas, artículos y membresías |

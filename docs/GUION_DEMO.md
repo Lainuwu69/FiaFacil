@@ -28,7 +28,7 @@ Sugerencia de reparto (completar con nombres): cada integrante presenta un bloqu
    ```
    Así quedan `admin@fiafacil.pe`, `rosa@bodega.pe` (T001 «Bodega Doña Rosa») y `carmen@cliente.pe`, sin operaciones. La tienda nueva de la demo será la **T002**.
 2. Respaldo previo: `.\scripts\respaldo.ps1`.
-3. `python manage.py test`: las 175 pruebas en verde (sirve también como captura).
+3. `python manage.py test`: las 179 pruebas en verde (sirve también como captura).
 4. Iniciar el servidor: `python manage.py runserver`.
 5. Abrir **dos ventanas**: una normal (negocio) y una de **incógnito** (administrador y, al final, cliente). Zoom del navegador al 125 % para el proyector.
 6. Dejar en el escritorio una imagen (JPG o PNG de menos de 2 MB) para el artículo.

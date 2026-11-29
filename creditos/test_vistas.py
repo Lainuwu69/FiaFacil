@@ -12,6 +12,7 @@ from decimal import Decimal
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from PIL import Image
 
 from clientes.models import CuentaCliente
@@ -124,6 +125,25 @@ class ClientesTests(BaseVistas):
         self.client.post(reverse("clientes:condicion", args=[cuenta.pk]), d)
         self.assertEqual(cuenta.condicion_vigente().version, 2)
         self.assertEqual(cuenta.condiciones.count(), 2)
+
+    def test_cliente_nuevo_y_venta_inmediata(self):
+        """Caso de la prueba manual: alta del cliente sin «vigente desde» y venta enseguida con la hora
+        que propone la pantalla. Antes se rechazaba por quedar segundos antes de las condiciones."""
+        self.client.post(reverse("clientes:nuevo"), self.datos(**{"k-vigente_desde": ""}))
+        cuenta = CuentaCliente.objects.get()
+        inicio = cuenta.condicion_vigente().vigente_desde
+        self.assertEqual((inicio.second, inicio.microsecond), (0, 0))
+        pantalla = self.client.get(reverse("creditos:nueva_venta"))
+        self.assertRegex(pantalla.context["ahora"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$")  # con segundos
+        # La hora sin segundos del mismo minuto (lo que ponía la pantalla antes) ahora también es válida.
+        r = self.post_json(reverse("creditos:api_simular"), {
+            "cuenta": str(cuenta.pk), "fecha_compra": timezone.localtime(inicio).strftime("%Y-%m-%dT%H:%M"),
+            "modalidad": "MENSUAL", "lineas": [{"articulo_id": str(self.articulo.pk), "cantidad": "10"}]})
+        self.assertTrue(r["valida"], r.get("errores"))
+        r = self.post_json(reverse("creditos:api_simular"), {
+            "cuenta": str(cuenta.pk), "fecha_compra": pantalla.context["ahora"],
+            "modalidad": "MENSUAL", "lineas": [{"articulo_id": str(self.articulo.pk), "cantidad": "10"}]})
+        self.assertTrue(r["valida"], r.get("errores"))
 
     def test_acceso_al_portal_del_cliente(self):
         self.client.post(reverse("clientes:nuevo"), self.datos())

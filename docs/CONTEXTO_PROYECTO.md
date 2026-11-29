@@ -336,7 +336,7 @@ Decisiones de implementación de la fase 2 que deben reflejarse en el informe (c
 
 Reglas precisadas en la fase 4 (`creditos/servicios.py`); deben reflejarse en los capítulos 3 y 4 del informe:
 - **Mora (RN08):** se calcula sobre el total que debió pagarse en cada vencimiento (obligaciones de la cuenta con el mismo vencimiento y la misma tasa moratoria): `M = R2(V_grupo × iₘ(d))`, y se reparte en proporción a cada obligación (la última absorbe los centavos). En los juegos A y B coincide con el cálculo por obligación (0.08 = 0.05 + 0.03).
-- **Condición aplicable:** la versión vigente en la fecha de la compra (`condicion_en`). Una versión nueva no puede regir antes de la última compra.
+- **Condición aplicable:** la versión vigente en la fecha de la compra (`condicion_en`). Una versión nueva no puede regir antes de la última compra. Sin «vigente desde», la primera versión (alta del cliente) rige desde el inicio del minuto y una versión nueva desde el instante exacto; la pantalla de venta propone la hora con segundos (corrección del 29/11/2026: antes, una venta en el mismo minuto del alta se rechazaba).
 - **Ciclo cerrado:** no se registran compras (por ejemplo, retroactivas) en un ciclo cuyo estado de cuenta ya se generó.
 - **Orden de cuotas:** dentro de una compra, no se paga una cuota si queda pendiente una anterior.
 - **Pago:** la fecha efectiva no puede ser futura ni anterior a la compra; el importe debe ser exactamente el total (se rechazan pagos parciales y montos mayores).
@@ -348,7 +348,7 @@ Completado el 25/11/2026 (cierre del sistema); debe reflejarse en el informe (ca
 - **Cambio de contraseña** del propio usuario (`/cuentas/clave/`), auditado (`CAMBIO_CLAVE`).
 - **Tarea programada** de Windows «FiaFacil - generar estados» (`scripts/programar_tarea.ps1`, diaria a las 21:00, `StartWhenAvailable`), con registro en `logs/generar_estados.log`.
 - **Topes del BCRP:** `python manage.py cargar_topes_bcrp` carga los de las notas oficiales del 01/04/2026 (mayo–octubre 2026: 114.13 % PEN, 99.84 % USD; copia en `docs/fuentes/`) y del 01/10/2026 (noviembre 2026 – abril 2027: 114.68 % PEN, 103.14 % USD), compensatorios. Sin tope moratorio (la nota no lo fija). Actualizar cada semestre; próxima actualización del BCRP: 01/05/2027.
-- 176 pruebas; `creditos/test_anulacion.py` cubre la anulación.
+- 179 pruebas; `creditos/test_anulacion.py` cubre la anulación.
 
 ## 6. Plan de construcción (en este orden)
 

@@ -170,12 +170,17 @@ def guardar_condicion(cuenta, usuario, datos, *, vigente_desde=None, request=Non
     `datos` trae los campos de CAMPOS_CONDICION con las tasas en decimal (0.24).
     """
     ahora = _ahora(ahora)
-    vigente_desde = vigente_desde or ahora
-    if vigente_desde > ahora:
+    if vigente_desde is not None and vigente_desde > ahora:
         raise ErrorNegocio("Las condiciones no pueden empezar a regir en el futuro.")
     with transaction.atomic():
         cuenta = CuentaCliente.objects.select_for_update().get(pk=cuenta.pk)
         actual = cuenta.condicion_vigente()
+        if vigente_desde is None:
+            # Sin fecha indicada rigen «desde ahora». La primera versión (alta del cliente) rige desde el
+            # inicio del minuto: así una venta registrada en el mismo minuto en que se abrió la cuenta no
+            # queda unos segundos antes de sus condiciones. Una versión nueva rige desde el instante exacto,
+            # porque la anterior sigue vigente hasta ese momento.
+            vigente_desde = ahora if actual is not None else ahora.replace(second=0, microsecond=0)
         if actual is not None:
             if vigente_desde <= actual.vigente_desde:
                 raise ErrorNegocio(

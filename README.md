@@ -135,7 +135,7 @@ C001 (Carmen) tiene las condiciones del **juego A** (TEA 24 %, fin de mes) y C00
 
 | Comando | Para qué sirve |
 |---|---|
-| `python manage.py test` | Ejecuta las 176 pruebas automáticas (deben pasar todas). |
+| `python manage.py test` | Ejecuta las 179 pruebas automáticas (deben pasar todas). |
 | `python manage.py cargar_topes_bcrp` | Carga los topes de tasa compensatoria del BCRP (notas informativas oficiales): mayo–octubre 2026 (114.13 % / 99.84 %) y noviembre 2026 – abril 2027 (114.68 % / 103.14 %). Idempotente. |
 | `.\scripts\empaquetar.ps1` | Genera `entrega\FiaFacil_codigo_fuente.zip` para compartir o entregar el código (sin `.env`, `.venv`, respaldos ni imágenes subidas). |
 | `python manage.py generar_estados` | Genera los estados de cuenta de los cortes ya cumplidos (idempotente). |

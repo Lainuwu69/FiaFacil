@@ -119,7 +119,8 @@ def nueva_venta(request):
     articulos = Articulo.objects.filter(tienda=tienda, activo=True).order_by("descripcion")
     contexto = {
         "cuentas": cuentas, "articulos": articulos, "modalidades": Modalidad.choices,
-        "ahora": timezone.localtime().strftime("%Y-%m-%dT%H:%M"),
+        # Con segundos: la venta «de ahora» no puede quedar antes de unas condiciones creadas segundos antes.
+        "ahora": timezone.localtime().strftime("%Y-%m-%dT%H:%M:%S"),
         "clave": request.POST.get("clave") or str(uuid.uuid4()),
         "cuenta_id": request.POST.get("cuenta") or request.GET.get("cuenta", ""),
         "lineas": _lineas_desde_post(request.POST) if request.method == "POST" else [],
